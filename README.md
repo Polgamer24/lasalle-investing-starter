@@ -4,6 +4,33 @@ Base común de los proyectos del curso: **datos ya descargados, ETL de referenci
 
 La plataforma del campeonato la mantiene el profesor. Quien quiera colaborar puede proponer mejoras mediante issues y pull requests en [el repositorio de la plataforma](https://github.com/ericbellet/proyecto_lasalle_2026_2027). Esa colaboración es voluntaria.
 
+# LaSalle Investing - API de Predicciones
+
+Esta API está hecha con FastAPI y sirve el archivo de predicciones ya publicado sin tener que descargar datos ni volver a calcular nada en cada petición. El proyecto está desplegado en Render usando un contenedor Docker.
+
+## Despliegue en Render
+
+La URL pública de predicciones es https://lasalle-investing-starter-s7gs.onrender.com/api/predictions y la de comprobación de estado es https://lasalle-investing-starter-s7gs.onrender.com/api/health. El servicio está activo por HTTPS y devuelve el JSON directamente, sin pedir inicio de sesión ni mostrar una página HTML.
+
+## Comprobaciones realizadas
+
+Al consultar el endpoint de predicciones varias veces seguidas devuelve el mismo JSON con el nombre del estudiante, la fecha de generación 2026-12-17T19:01:41.739106+00:00 y las nueve predicciones repartidas en los horizontes 1W, 1M y 3M para V, TSLA, AAPL y MSFT.
+
+También se ha probado la URL desde el móvil fuera de la red local y el JSON ha cargado bien. Al reiniciar el servicio manualmente en Render y volver a quedar activo, la API ha seguido respondiendo con el mismo resultado.
+
+## Comparativa de fuentes: SEC EDGAR y Alpha Vantage
+
+SEC EDGAR ofrece información regulatoria oficial y pública de empresas cotizadas en Estados Unidos, como informes periódicos y filings. Es una fuente primaria muy fiable para datos fundamentales y eventos formales, aunque no está pensada para consultas de mercado en tiempo real ni para llamar directamente desde el endpoint público. Pide identificarse mediante cabecera y respetar sus límites de peticiones.
+
+Alpha Vantage resulta más cómoda para consultar series de precios, indicadores o datos financieros de mercado de forma rápida. A cambio, depende de una clave de API y tiene límites de uso según el plan, por lo que conviene usarla en fases previas de preparación de datos y nunca exponer claves en el repositorio.
+
+## Resultados de mi ejecución
+
+El despliegue en Render ha compilado y arrancado sin fallos a partir del repositorio y del artefacto ya preparado. Tanto /api/health como /api/predictions responden correctamente por HTTPS y mantienen los datos estables tras repetir peticiones, abrir en otro dispositivo y reiniciar el servicio.
+
+Separar la lectura del artefacto ya generado respecto a la obtención o cálculo de datos hace que la API sea más rápida y estable, sin depender de límites externos ni retrasos de red cuando se consulta.
+
+
 ## 1. Crea tu repositorio en GitHub
 
 Un **fork** es tu copia del proyecto del profesor dentro de GitHub. Primero creas esa copia en tu cuenta y después la descargas al ordenador con `git clone`.
